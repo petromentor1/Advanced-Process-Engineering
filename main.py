@@ -353,14 +353,15 @@ HTML = r"""<!DOCTYPE html>
   <p>Three teaching simulators combined. Live cross-links propagate corrected fuel energy between modules. Every toggle isolates one trap from the Day 1 &amp; Day 2 workbook.</p>
 </header>
 
+<!-- TOP NAV: Dashboard → Basis Reconciliation → CHP Analysis → Pinch -->
 <nav class="top-nav" id="top-nav">
-  <button data-section="pinch" class="active">🔥 Pinch Analysis <span class="badge">6</span></button>
-  <button data-section="chp">⚡ CHP Analysis <span class="badge">5</span></button>
+  <button data-section="dashboard" class="active">🎯 Dashboard</button>
   <button data-section="basis">🧮 Basis Reconciliation <span class="badge">6</span></button>
-  <button data-section="dashboard">🎯 Dashboard</button>
+  <button data-section="chp">⚡ CHP Analysis <span class="badge">5</span></button>
+  <button data-section="pinch">🔥 Pinch Analysis <span class="badge">6</span></button>
 </nav>
 
-<nav class="sub-nav" id="sub-pinch" data-active="true">
+<nav class="sub-nav" id="sub-pinch" data-active="false">
   <button data-tab="pinch-streams" class="active">Streams &amp; Targeting</button>
   <button data-tab="pinch-pta">Problem Table</button>
   <button data-tab="pinch-composite">Composite</button>
@@ -389,7 +390,7 @@ HTML = r"""<!DOCTYPE html>
 <main>
 
 <!-- PINCH PANELS -->
-<section id="pinch-streams" class="panel active">
+<section id="pinch-streams" class="panel">
   <div class="case-highlight">
     <h3>Default case — Alhajri et al. (2021), Kuwait refinery atmospheric CDU</h3>
     <p><strong>Plant:</strong> 170,000 bbl/d Kuwaiti crude (32° API), three-stage preheat. 19 exchangers in two parallel trains.</p>
@@ -875,7 +876,7 @@ P_CHP = F_CHP × η_e    Q_CHP = F_CHP × η_th</div>
 </section>
 
 <!-- DASHBOARD -->
-<section id="dashboard" class="panel">
+<section id="dashboard" class="panel active">
   <div class="crosslink-banner">
     <span class="arrow">🔗</span>
     <div class="text">
@@ -1242,7 +1243,10 @@ function renderViolations(pta) {
 }
 
 const PINCH_SCENARIOS = [
-  {id:'kuwait', name:'DEFAULT — Kuwait Refinery CDU', desc:'Alhajri et al. (2021). ΔTmin = 12.5 °C. Target: 68.07 MW vs 93.06 MW current furnace.', data: KUWAIT},
+  {id:'kuwait', name:'DEFAULT — Kuwait Refinery CDU (ΔTmin 12.5)', desc:'Alhajri et al. (2021). ΔTmin = 12.5 °C. Target: 68.07 MW vs 93.06 MW current furnace.', data: KUWAIT},
+  {id:'kuwait20', name:'Kuwait Refinery — ΔTmin 20 °C', desc:'Alhajri et al. (2021), Table 1: QH,min = 75.41 MW, QC,min = 58.00 MW, 19.0% saving.', data: Object.assign({}, KUWAIT, {dtmin: 20})},
+  {id:'kuwait25', name:'Kuwait Refinery — ΔTmin 25 °C', desc:'Alhajri et al. (2021), Table 1: QH,min = 78.98 MW, QC,min = 61.57 MW, 15.1% saving.', data: Object.assign({}, KUWAIT, {dtmin: 25})},
+  {id:'kuwait30', name:'Kuwait Refinery — ΔTmin 30 °C', desc:'Alhajri et al. (2021), Table 1: QH,min = 81.87 MW, QC,min = 64.45 MW, 12.0% saving.', data: Object.assign({}, KUWAIT, {dtmin: 30})},
   {id:'kaduna', name:'Kaduna Refinery CDU', desc:'ΔTmin = 15 °C. Target: 57.65 MW hot, 2.64 MW cold.', data: {
     hot: [{name:'H1', ts:350, tt:200, cp:0.25}, {name:'H2', ts:280, tt:150, cp:0.40}, {name:'H3', ts:200, tt:80, cp:0.35}],
     cold: [{name:'C1', ts:25, tt:120, cp:0.50}, {name:'C2', ts:80, tt:200, cp:0.40}],
@@ -1781,54 +1785,52 @@ document.querySelectorAll('#scenario-buttons .scenario-btn').forEach(b => b.addE
   });
 });
 ['lim-noheat','lim-lowratio','lim-seasonal','lim-distance','lim-goodgrid','lim-oldchp'].forEach(id => {
-  const key = id.replace('lim-','');
   document.getElementById(id).addEventListener('change', e => {
+    const key = id.replace('lim-', '');
     chpState.lim[key] = e.target.checked;
     renderCHPLimits();
   });
 });
 
-document.getElementById('scenario-buttons-chp').innerHTML = CHP_SCENARIOS.map(s => {
-  const tag = s.id === 'refinery_pinch' ? ' ★' : '';
-  return '<button class="scenario-btn' + (s.id==='refinery_pinch'?' active':'') + '" data-id="' + s.id + '">' + s.name + tag + '</button>';
-}).join('');
+/* CHP scenario buttons */
+document.getElementById('scenario-buttons-chp').innerHTML = CHP_SCENARIOS.map(s =>
+  '<button class="scenario-btn' + (s.id==='refinery_pinch'?' active':'') + '" data-id="' + s.id + '">' + s.name + '</button>'
+).join('');
 document.querySelectorAll('#scenario-buttons-chp .scenario-btn').forEach(b => b.addEventListener('click', () => loadCHPScenario(b.dataset.id)));
 
-function wireBasis(fn, ids) {
-  ids.forEach(id => {
-    const el = $(id);
-    if (el) { el.addEventListener('input', fn); el.addEventListener('change', fn); }
-  });
-}
-wireBasis(calcFuel, ['f_flow','f_mw','f_lhv_val']);
-document.querySelectorAll('input[name="f_hv"],input[name="f_ref"],input[name="f_mref"]').forEach(el => el.addEventListener('change', calcFuel));
+/* Basis inputs */
+['f_flow','f_mw','f_lhv_val','f_lhv','f_hhv','f_ref15','f_ref0','f_ref20','f_mref15','f_mref0','f_mref20'].forEach(id => {
+  const el = document.getElementById(id); if (el) el.addEventListener('input', calcFuel);
+});
+['m_dry','m_wet','m_actmw','m_bias','m_tcorr','m_water','m_temp','m_ph2o','m_p','m_cal_n2','m_cal_air','m_cal_ch4'].forEach(id => {
+  const el = document.getElementById(id); if (el) el.addEventListener('input', calcMeter);
+});
+['c_fuel','c_ch4','c_c2','c_c3','c_o2','c_o2dry','c_o2wet'].forEach(id => {
+  const el = document.getElementById(id); if (el) el.addEventListener('input', calcCombustion);
+});
+['k_t1','k_t2','k_p1','k_p2','k_design','k_actual','k_use_design','k_use_actual','k_power'].forEach(id => {
+  const el = document.getElementById(id); if (el) el.addEventListener('input', calcCompressor);
+});
+['l_flow','l_t1','l_p1','l_p2','l_mu_lean','l_mu_rich','l_thyd','l_r','l_t0','l_preheat','l_margin'].forEach(id => {
+  const el = document.getElementById(id); if (el) el.addEventListener('input', calcLetdown);
+});
+['s_raw','s_bias','s_comp','s_lhv','s_hhv','s_ref15','s_ref0','s_apply_bias','s_apply_comp'].forEach(id => {
+  const el = document.getElementById(id); if (el) el.addEventListener('input', calcSummary);
+});
 
-wireBasis(calcMeter, ['m_dry','m_wet','m_actmw','m_temp','m_ph2o','m_p']);
-document.querySelectorAll('input[name="m_cal"]').forEach(el => el.addEventListener('change', calcMeter));
-['m_bias','m_tcorr','m_water'].forEach(id => document.getElementById(id).addEventListener('change', calcMeter));
-
-wireBasis(calcCombustion, ['c_fuel','c_ch4','c_c2','c_c3','c_o2']);
-document.querySelectorAll('input[name="c_obasis"]').forEach(el => el.addEventListener('change', calcCombustion));
-
-wireBasis(calcCompressor, ['k_t1','k_t2','k_p1','k_p2','k_design','k_actual','k_power']);
-document.querySelectorAll('input[name="k_used"]').forEach(el => el.addEventListener('change', calcCompressor));
-
-wireBasis(calcLetdown, ['l_flow','l_t1','l_p1','l_p2','l_thyd','l_r','l_t0','l_margin']);
-document.querySelectorAll('input[name="l_mu"]').forEach(el => el.addEventListener('change', calcLetdown));
-document.getElementById('l_preheat').addEventListener('change', calcLetdown);
-
-wireBasis(calcSummary, ['s_raw','s_bias','s_comp']);
-document.querySelectorAll('input[name="s_hv"],input[name="s_ref"]').forEach(el => el.addEventListener('change', calcSummary));
-['s_apply_bias','s_apply_comp'].forEach(id => document.getElementById(id).addEventListener('change', calcSummary));
-
-/* INIT */
+/* Initial render and default selections */
+renderPinchTables();
+recalcPinch();
 loadPinchScenario('kuwait');
+syncCHPLabels();
+recalcCHP();
 loadCHPScenario('refinery_pinch');
 recalcBasis();
 updateDashboard();
+gotoSection('dashboard'); /* Requested top-level order starts with Dashboard */
 </script>
 </body>
 </html>
 """
 
-components.html(HTML, height=4200, scrolling=True)
+components.html(HTML, height=2400, scrolling=True)
