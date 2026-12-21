@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
 Refinery Pinch · CHP · Basis Reconciliation — Integrated Simulator
+
+Author:  Dr. Amjad A Shah, BSc, MSc, MPhil, PhD, FHEA, SPE, MEI, CEng
+Contact: petromentor1@gmail.com
+
 Run:  streamlit run main.py
 """
 import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Pinch · CHP · Basis Simulator",
+    page_title="Pinch · CHP · Basis Simulator — Dr. Amjad A Shah",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -17,7 +21,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refinery Pinch · CHP · Basis — Integrated Simulator</title>
+<title>Refinery Pinch · CHP · Basis — Dr. Amjad A Shah</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -26,6 +30,17 @@ HTML = r"""<!DOCTYPE html>
   header { background: linear-gradient(135deg,#1a3a5c 0%,#2c5282 100%); color: #fff; padding: 16px 26px; }
   header h1 { margin: 0; font-size: 21px; letter-spacing: -0.3px; }
   header p { margin: 6px 0 0; font-size: 12.5px; opacity: 0.9; max-width: 1000px; }
+  header .signature {
+    font-size: 13px; font-weight: 700; color: #f6ad55;
+    margin: 8px 0 6px; letter-spacing: 0.3px;
+  }
+  header .signature a {
+    color: #f6ad55; text-decoration: none;
+    border-bottom: 1px dotted #f6ad55;
+  }
+  header .signature a:hover {
+    color: #fff; border-bottom-color: #fff;
+  }
 
   .top-nav { display: flex; background: #0f2438; }
   .top-nav button {
@@ -301,14 +316,28 @@ HTML = r"""<!DOCTYPE html>
   .crosslink-banner .text { flex: 1; font-size: 12.5px; color: #2c5282; }
 
   footer {
-    text-align: center; padding: 16px; font-size: 11px;
-    color: #888; background: #edf2f7; margin-top: 20px;
+    text-align: center; padding: 18px 16px; font-size: 11px;
+    color: #666; background: #edf2f7; margin-top: 20px;
+    line-height: 1.7;
+  }
+  footer .signature {
+    font-size: 12.5px; font-weight: 700; color: #1a3a5c;
+    letter-spacing: 0.3px; margin-bottom: 4px;
+  }
+  footer .signature a {
+    color: #2c5282; text-decoration: none;
+    border-bottom: 1px dotted #2c5282;
+  }
+  footer .signature a:hover { color: #1a3a5c; }
+  footer .credit {
+    font-size: 11px; color: #888;
   }
 
   @media (max-width: 720px) {
     .top-nav button { font-size: 12px; padding: 10px 4px; }
     .row, .row.three { grid-template-columns: 1fr; }
     main { padding: 12px; }
+    header .signature { font-size: 11.5px; }
   }
 </style>
 </head>
@@ -316,6 +345,11 @@ HTML = r"""<!DOCTYPE html>
 
 <header>
   <h1>🏭 Refinery Pinch · CHP · Basis Reconciliation — Integrated Simulator</h1>
+  <p class="signature">
+    Dr. Amjad A Shah, BSc, MSc, MPhil, PhD, FHEA, SPE, MEI, CEng
+    &nbsp;·&nbsp;
+    <a href="mailto:petromentor1@gmail.com">petromentor1@gmail.com</a>
+  </p>
   <p>Three teaching simulators combined. Live cross-links propagate corrected fuel energy between modules. Every toggle isolates one trap from the Day 1 &amp; Day 2 workbook.</p>
 </header>
 
@@ -887,7 +921,14 @@ P_CHP = F_CHP × η_e    Q_CHP = F_CHP × η_th</div>
 </main>
 
 <footer>
-  Refinery Pinch · CHP · Basis — Integrated Simulator · Data from Alhajri et al. (2021) and the Day 1 / Day 2 workbook
+  <div class="signature">
+    Dr. Amjad A Shah, BSc, MSc, MPhil, PhD, FHEA, SPE, MEI, CEng
+    &nbsp;·&nbsp;
+    <a href="mailto:petromentor1@gmail.com">petromentor1@gmail.com</a>
+  </div>
+  <div class="credit">
+    Refinery Pinch · CHP · Basis — Integrated Simulator · Data from Alhajri et al. (2021) and the Day 1 / Day 2 workbook
+  </div>
 </footer>
 
 <script>
