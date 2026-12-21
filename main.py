@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 """
 Refinery Pinch · CHP · Basis Reconciliation — Integrated Simulator
-
-Usage:
-    pip install -r requirements.txt
-    python main.py
-    -> opens http://127.0.0.1:5000 automatically
-
-Or on a server, expose port 5000 to your network.
+Run:  streamlit run main.py
 """
-from flask import Flask, Response
-import webbrowser
-import threading
+import streamlit as st
+import streamlit.components.v1 as components
+
+st.set_page_config(
+    page_title="Pinch · CHP · Basis Simulator",
+    layout="wide",
+    initial_sidebar_state="collapsed",
+)
 
 HTML = r"""<!DOCTYPE html>
 <html lang="en">
@@ -1791,18 +1790,4 @@ updateDashboard();
 </html>
 """
 
-app = Flask(__name__)
-
-
-@app.route('/')
-def index():
-    return Response(HTML, mimetype='text/html')
-
-
-def _open_browser():
-    webbrowser.open('http://127.0.0.1:5000/')
-
-
-if __name__ == '__main__':
-    threading.Timer(1.2, _open_browser).start()
-    app.run(host='127.0.0.1', port=5000, debug=False)
+components.html(HTML, height=4200, scrolling=True)
