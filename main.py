@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Refinery Pinch · CHP · Basis Reconciliation — Integrated Simulator
+Refinery Pinch · CHP · Basis Reconciliation · Gas Plant J-T — Integrated Simulator
 
 Author:  Dr. Amjad A Shah, BSc, MSc, MPhil, PhD, FHEA, SPE, MEI, CEng
 Contact: petromentor1@gmail.com
@@ -11,7 +11,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 st.set_page_config(
-    page_title="Pinch · CHP · Basis Simulator — Dr. Amjad A Shah",
+    page_title="Pinch · CHP · Basis · J-T Simulator — Dr. Amjad A Shah",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -21,7 +21,7 @@ HTML = r"""<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Refinery Pinch · CHP · Basis — Dr. Amjad A Shah</title>
+<title>Refinery Pinch · CHP · Basis · J-T — Dr. Amjad A Shah</title>
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
@@ -42,13 +42,14 @@ HTML = r"""<!DOCTYPE html>
     color: #fff; border-bottom-color: #fff;
   }
 
-  .top-nav { display: flex; background: #0f2438; }
+  .top-nav { display: flex; background: #0f2438; flex-wrap: wrap; }
   .top-nav button {
     flex: 1; background: #0f2438; color: #a8bdd4;
     border: none; padding: 14px 10px; cursor: pointer;
-    font-size: 14px; font-weight: 600; letter-spacing: 0.2px;
+    font-size: 13.5px; font-weight: 600; letter-spacing: 0.2px;
     border-bottom: 4px solid transparent; transition: all 0.2s;
     display: flex; align-items: center; justify-content: center; gap: 8px;
+    min-width: 150px;
   }
   .top-nav button:hover { background: #16324a; color: #d6e4f0; }
   .top-nav button.active {
@@ -287,7 +288,7 @@ HTML = r"""<!DOCTYPE html>
   .limit-card p { margin: 4px 0; font-size: 12px; }
   .limit-metric { font-family: Consolas, monospace; font-weight: 700; }
 
-  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .dash-card {
     background: #fff; border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.08);
@@ -300,7 +301,7 @@ HTML = r"""<!DOCTYPE html>
     box-shadow: 0 4px 14px rgba(0,0,0,0.12);
   }
   .dash-card h3 { margin: 0 0 10px; font-size: 15px; color: #1a3a5c; display: flex; align-items: center; gap: 8px; }
-  .dash-card .kpi { font-size: 26px; font-weight: 700; font-family: Consolas, monospace; color: #2c5282; }
+  .dash-card .kpi { font-size: 24px; font-weight: 700; font-family: Consolas, monospace; color: #2c5282; }
   .dash-card .kpi-label { font-size: 11px; text-transform: uppercase; color: #666; margin-bottom: 4px; letter-spacing: 0.5px; }
   .dash-card .row-kpi { display: flex; justify-content: space-between; padding: 4px 0; font-size: 12px; border-bottom: 1px dashed #e2e8f0; }
   .dash-card .row-kpi:last-child { border-bottom: none; }
@@ -314,6 +315,9 @@ HTML = r"""<!DOCTYPE html>
   }
   .crosslink-banner .arrow { font-size: 22px; color: #38a169; font-weight: 700; }
   .crosslink-banner .text { flex: 1; font-size: 12.5px; color: #2c5282; }
+
+  @keyframes spinImpeller { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .spin { animation: spinImpeller 1.4s linear infinite; transform-origin: 0px 0px; }
 
   footer {
     text-align: center; padding: 18px 16px; font-size: 11px;
@@ -334,7 +338,7 @@ HTML = r"""<!DOCTYPE html>
   }
 
   @media (max-width: 720px) {
-    .top-nav button { font-size: 12px; padding: 10px 4px; }
+    .top-nav button { font-size: 12px; padding: 10px 4px; min-width: 110px; }
     .row, .row.three { grid-template-columns: 1fr; }
     main { padding: 12px; }
     header .signature { font-size: 11.5px; }
@@ -344,20 +348,21 @@ HTML = r"""<!DOCTYPE html>
 <body>
 
 <header>
-  <h1>🏭 Refinery Pinch · CHP · Basis Reconciliation — Integrated Simulator</h1>
+  <h1>🏭 Refinery Pinch · CHP · Basis · J-T — Integrated Simulator</h1>
   <p class="signature">
     Dr. Amjad A Shah, BSc, MSc, MPhil, PhD, FHEA, SPE, MEI, CEng
     &nbsp;·&nbsp;
     <a href="mailto:petromentor1@gmail.com">petromentor1@gmail.com</a>
   </p>
-  <p>Three teaching simulators combined. Live cross-links propagate corrected fuel energy between modules. Every toggle isolates one trap from the Day 1 &amp; Day 2 workbook.</p>
+  <p>Four teaching simulators combined: Pinch Analysis, CHP, Basis Reconciliation, and Gas Plant J-T &amp; Impeller Erosion. Live cross-links propagate corrected fuel energy between modules.</p>
 </header>
 
-<!-- TOP NAV: Dashboard → Basis Reconciliation → CHP Analysis → Pinch -->
+<!-- TOP NAV: Dashboard → Basis Reconciliation → CHP Analysis → Gas Plant J-T → Pinch -->
 <nav class="top-nav" id="top-nav">
   <button data-section="dashboard" class="active">🎯 Dashboard</button>
   <button data-section="basis">🧮 Basis Reconciliation <span class="badge">6</span></button>
   <button data-section="chp">⚡ CHP Analysis <span class="badge">5</span></button>
+  <button data-section="jt">🛢️ Gas Plant J-T <span class="badge">1</span></button>
   <button data-section="pinch">🔥 Pinch Analysis <span class="badge">6</span></button>
 </nav>
 
@@ -388,6 +393,121 @@ HTML = r"""<!DOCTYPE html>
 </nav>
 
 <main>
+
+<!-- GAS PLANT J-T & IMPELLER EROSION PANEL -->
+<section id="jt-main" class="panel">
+  <div class="case-highlight">
+    <h3>Hidden Margin Trap — Gas Plant Inlet Separator &amp; Impeller Erosion</h3>
+    <p><strong>Normal-looking control room:</strong> Separator temperature controller holds steady at <strong>30 °C</strong>, well below the upstream <strong>38 °C</strong> dew point at 60 bar.</p>
+    <p><strong>What happens across the valve:</strong> A <strong>25 bar</strong> pressure drop across the J-T regulator cools the gas by <strong>10 °C</strong> (entering at 35 °C vs. a 30 °C dew point at 35 bar)—leaving only a <strong>5 °C</strong> safety margin.</p>
+    <p><strong>Failure cascade:</strong> A colder night or heavier gas well pushes the stream below its dew point. The undersized mesh pad floods, carrying liquid droplets into the compressor suction and eroding the impeller over months.</p>
+  </div>
+
+  <div class="card">
+    <h2>Live Process Flow &amp; Impeller Health Schematic</h2>
+    <svg id="jt-svg" viewBox="0 0 820 260" style="width:100%; max-width:820px; display:block; margin:0 auto; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+      <!-- Upstream Pipe -->
+      <rect x="20" y="105" width="150" height="30" fill="#cbd5e0" rx="4"/>
+      <text x="95" y="95" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Inlet: 60 bar, 45°C</text>
+      <text x="95" y="152" font-size="10" fill="#4a5568" text-anchor="middle" id="svg-up-dp">Dew Pt: 38.0°C</text>
+
+      <!-- J-T Regulator Valve -->
+      <polygon points="170,95 210,120 170,145" fill="#2c5282"/>
+      <polygon points="250,95 210,120 250,145" fill="#2c5282"/>
+      <line x1="210" y1="120" x2="210" y2="75" stroke="#1a3a5c" stroke-width="3"/>
+      <circle cx="210" cy="68" r="14" fill="#fff" stroke="#1a3a5c" stroke-width="2.5"/>
+      <text x="210" y="72" font-size="10" font-weight="bold" fill="#1a3a5c" text-anchor="middle">PCV</text>
+      <text x="210" y="165" font-size="11" font-weight="bold" fill="#c05621" text-anchor="middle" id="svg-dp-drop">-25 bar (J-T)</text>
+
+      <!-- Post-Valve Pipe -->
+      <rect x="250" y="105" width="130" height="30" fill="#bee3f8" id="svg-cold-pipe" rx="4"/>
+      <text x="315" y="95" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle" id="svg-sep-in">35 bar, 35.0°C</text>
+      <text x="315" y="152" font-size="10" fill="#4a5568" text-anchor="middle" id="svg-down-dp">Dew Pt: 30.0°C</text>
+
+      <!-- Inlet Separator Vessel -->
+      <rect x="380" y="40" width="110" height="175" rx="35" fill="#edf2f7" stroke="#2c5282" stroke-width="3"/>
+      <!-- Demister Mesh Pad -->
+      <rect x="385" y="72" width="100" height="16" fill="#a0aec0" stroke="#4a5568" stroke-dasharray="3,2" id="svg-mesh"/>
+      <text x="435" y="65" font-size="10" font-weight="bold" fill="#2d3748" text-anchor="middle">Mesh Pad</text>
+      <!-- Liquid Level -->
+      <path d="M 383 185 Q 435 180 487 185 L 487 195 A 32 32 0 0 1 383 195 Z" fill="#3182ce" id="svg-liq-pool"/>
+      <text x="435" y="232" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Inlet Separator</text>
+      <text x="435" y="140" font-size="10" font-weight="bold" fill="#22543d" text-anchor="middle" id="svg-tc">TC: 30.0°C (OK)</text>
+
+      <!-- Overhead Suction Line to Compressor -->
+      <path d="M 435 40 L 435 20 L 630 20 L 630 95" fill="none" stroke="#cbd5e0" stroke-width="18" stroke-linejoin="round" id="svg-suct-pipe"/>
+      <text x="535" y="14" font-size="10.5" font-weight="bold" fill="#1a3a5c" text-anchor="middle" id="svg-carryover-lbl">Dry Gas to Suction</text>
+
+      <!-- Compressor & Impeller -->
+      <polygon points="585,95 675,75 675,165 585,145" fill="#e2e8f0" stroke="#1a3a5c" stroke-width="3"/>
+      <g id="svg-impeller" transform="translate(630,120)">
+        <circle cx="0" cy="0" r="24" fill="#fff" stroke="#2c5282" stroke-width="2"/>
+        <path d="M-18,0 L18,0 M0,-18 L0,18 M-13,-13 L13,13 M-13,13 L13,-13" stroke="#2c5282" stroke-width="3" id="svg-blades"/>
+      </g>
+      <text x="630" y="185" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Centrifugal Compressor</text>
+      <text x="630" y="200" font-size="10.5" font-weight="bold" fill="#22543d" text-anchor="middle" id="svg-imp-status">Impeller: Intact (100%)</text>
+
+      <!-- Dynamic Liquid Droplets Group -->
+      <g id="svg-droplets"></g>
+    </svg>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h2>Process Sliders</h2>
+      <div class="slider-wrap">
+        <div class="slider-header">
+          <span class="slider-label">Regulator Pressure Drop ΔP (bar)</span>
+          <span class="slider-value" id="jt-dp-disp">25 bar</span>
+        </div>
+        <input type="range" id="jt-dp" min="10" max="40" step="1" value="25">
+      </div>
+      <div class="slider-wrap">
+        <div class="slider-header">
+          <span class="slider-label">Exposure Time (Months)</span>
+          <span class="slider-value" id="jt-months-disp">1 mo</span>
+        </div>
+        <input type="range" id="jt-months" min="0" max="12" step="1" value="1">
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Operating Disturbances &amp; Safeguards (Toggles)</h2>
+      <div class="switch-row">
+        <div class="switch-info">
+          <div class="switch-title">🌙 Cold Night Ambient Drop (-6 °C)</div>
+          <div class="switch-desc">Drops post-valve gas temperature into the two-phase envelope</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="jt-coldnight"><span class="switch-track"></span></label>
+      </div>
+      <div class="switch-row">
+        <div class="switch-info">
+          <div class="switch-title">🛢️ Heavier Well Online (+4 °C Dew Point)</div>
+          <div class="switch-desc">Rich C5+ hydrocarbons raise the hydrocarbon dew point curve</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="jt-heavywell"><span class="switch-track"></span></label>
+      </div>
+      <div class="switch-row">
+        <div class="switch-info">
+          <div class="switch-title">🔥 Safeguard: Upstream Line Heater (+15 °C)</div>
+          <div class="switch-desc">Preheats gas before J-T expansion to maintain superheat margin</div>
+        </div>
+        <label class="switch"><input type="checkbox" id="jt-heater"><span class="switch-track"></span></label>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Live Thermodynamic &amp; Mechanical Diagnosis</h2>
+    <div class="row three" style="margin-bottom:6px;">
+      <div class="key-tile" id="tile-jt-margin"><div class="key-lbl">Dew Point Margin</div><div class="key-num" id="res-jt-margin">+5.0 °C</div></div>
+      <div class="key-tile" id="tile-jt-mesh"><div class="key-lbl">Mesh Pad Status</div><div class="key-num" id="res-jt-mesh">Normal</div></div>
+      <div class="key-tile" id="tile-jt-eff"><div class="key-lbl">Compressor Efficiency</div><div class="key-num" id="res-jt-eff">84.0%</div></div>
+    </div>
+    <div class="output" id="jt-out"></div>
+    <div class="verdict ok" id="jt-verdict"></div>
+  </div>
+</section>
 
 <!-- PINCH PANELS -->
 <section id="pinch-streams" class="panel">
@@ -911,10 +1031,19 @@ P_CHP = F_CHP × η_e    Q_CHP = F_CHP × η_th</div>
       <div class="row-kpi"><span>Bias factor</span><span class="v" id="dash-basis-bias">—</span></div>
       <div class="row-kpi"><span>Comp factor</span><span class="v" id="dash-basis-comp">—</span></div>
     </div>
+
+    <div class="dash-card" onclick="gotoSection('jt')">
+      <h3>🛢️ Gas Plant J-T</h3>
+      <div class="kpi-label">Dew Point Margin</div>
+      <div class="kpi" id="dash-jt-margin">—</div>
+      <div class="row-kpi"><span>Mesh Pad</span><span class="v" id="dash-jt-mesh">—</span></div>
+      <div class="row-kpi"><span>Compressor Eff.</span><span class="v" id="dash-jt-eff">—</span></div>
+      <div class="row-kpi"><span>Impeller Health</span><span class="v" id="dash-jt-health">—</span></div>
+    </div>
   </div>
 
   <div class="card" style="margin-top:16px;">
-    <h2>Live values from all three modules</h2>
+    <h2>Live values from all four modules</h2>
     <div class="output" id="dash-detail"></div>
   </div>
 </section>
@@ -928,7 +1057,7 @@ P_CHP = F_CHP × η_e    Q_CHP = F_CHP × η_th</div>
     <a href="mailto:petromentor1@gmail.com">petromentor1@gmail.com</a>
   </div>
   <div class="credit">
-    Refinery Pinch · CHP · Basis — Integrated Simulator · Data from Alhajri et al. (2021) and the Day 1 / Day 2 workbook
+    Refinery Pinch · CHP · Basis · J-T — Integrated Simulator · Data from Alhajri et al. (2021) and the Day 1 / Day 2 workbook
   </div>
 </footer>
 
@@ -937,6 +1066,7 @@ P_CHP = F_CHP × η_e    Q_CHP = F_CHP × η_th</div>
 const topNav = document.getElementById('top-nav');
 const subNavs = { pinch: document.getElementById('sub-pinch'), chp: document.getElementById('sub-chp'), basis: document.getElementById('sub-basis') };
 const dashPanel = document.getElementById('dashboard');
+const jtPanel = document.getElementById('jt-main');
 
 function gotoSection(section) {
   topNav.querySelectorAll('button').forEach(b => b.classList.toggle('active', b.dataset.section === section));
@@ -945,6 +1075,9 @@ function gotoSection(section) {
   if (section === 'dashboard') {
     dashPanel.classList.add('active');
     updateDashboard();
+  } else if (section === 'jt') {
+    jtPanel.classList.add('active');
+    recalcJT();
   } else {
     subNavs[section].dataset.active = 'true';
     const activeTab = subNavs[section].querySelector('button.active');
@@ -966,6 +1099,146 @@ Object.values(subNavs).forEach(nav => {
     });
   });
 });
+
+/* GAS PLANT J-T & IMPELLER EROSION MODULE */
+const jtState = {
+  dp: 25,
+  months: 1,
+  coldnight: false,
+  heavywell: false,
+  heater: false
+};
+
+function recalcJT() {
+  const dp = jtState.dp;
+  const months = jtState.months;
+  const pDown = Math.max(5, 60 - dp);
+  const upDewPt = 38.0 + (jtState.heavywell ? 4.0 : 0.0);
+  const downDewPt = (38.0 - 0.32 * dp) + (jtState.heavywell ? 4.0 : 0.0);
+  const jtCooling = 0.4 * dp;
+  const tInEffective = 45.0 + (jtState.heater ? 15.0 : 0.0) - (jtState.coldnight ? 6.0 : 0.0);
+  const tDown = tInEffective - jtCooling;
+  const margin = tDown - downDewPt;
+
+  // Mesh pad & carryover diagnosis
+  let meshStatus = "Normal";
+  let meshClass = "good";
+  let flooded = false;
+  if (margin < 0) {
+    meshStatus = "Flooded";
+    meshClass = "bad";
+    flooded = true;
+  } else if (margin < 2) {
+    meshStatus = "At Risk";
+    meshClass = "warn";
+  }
+
+  // Impeller erosion over exposure months
+  let erosionPct = 0;
+  if (flooded && months > 0) {
+    const severity = Math.min(1.5, 1.0 + Math.abs(margin) / 15.0);
+    erosionPct = Math.min(45.0, months * 3.2 * severity);
+  }
+  const healthPct = Math.max(55.0, 100.0 - erosionPct);
+  const compEff = Math.max(45.0, 84.0 - erosionPct);
+  const effClass = compEff >= 80 ? "good" : (compEff >= 65 ? "warn" : "bad");
+
+  // Update slider displays
+  document.getElementById('jt-dp-disp').textContent = dp + ' bar';
+  document.getElementById('jt-months-disp').textContent = months + (months === 1 ? ' mo' : ' mo');
+
+  // Update SVG texts
+  document.getElementById('svg-up-dp').textContent = 'Dew Pt: ' + upDewPt.toFixed(1) + '°C';
+  document.getElementById('svg-dp-drop').textContent = '-' + dp + ' bar (J-T)';
+  document.getElementById('svg-sep-in').textContent = pDown + ' bar, ' + tDown.toFixed(1) + '°C';
+  document.getElementById('svg-down-dp').textContent = 'Dew Pt: ' + downDewPt.toFixed(1) + '°C';
+  document.getElementById('svg-tc').textContent = 'TC: ' + tDown.toFixed(1) + '°C (' + (flooded ? 'LOW / TWO-PHASE' : 'OK') + ')';
+  document.getElementById('svg-tc').setAttribute('fill', flooded ? '#c53030' : '#22543d');
+
+  // Pipe & mesh styling
+  const coldPipe = document.getElementById('svg-cold-pipe');
+  coldPipe.setAttribute('fill', flooded ? '#fed7d7' : '#bee3f8');
+  const suctPipe = document.getElementById('svg-suct-pipe');
+  suctPipe.setAttribute('stroke', flooded ? '#feb2b2' : '#cbd5e0');
+
+  const mesh = document.getElementById('svg-mesh');
+  mesh.setAttribute('fill', flooded ? '#e53e3e' : '#a0aec0');
+  mesh.setAttribute('stroke', flooded ? '#742a2a' : '#4a5568');
+
+  // Liquid pool level rises when flooded
+  const liqPool = document.getElementById('svg-liq-pool');
+  liqPool.setAttribute('d', flooded
+    ? 'M 383 155 Q 435 150 487 155 L 487 195 A 32 32 0 0 1 383 195 Z'
+    : 'M 383 185 Q 435 180 487 185 L 487 195 A 32 32 0 0 1 383 195 Z');
+
+  // Overhead label & droplets
+  const carryLbl = document.getElementById('svg-carryover-lbl');
+  carryLbl.textContent = flooded ? '⚠️ WET GAS / LIQUID CARRYOVER' : 'Dry Gas to Suction';
+  carryLbl.setAttribute('fill', flooded ? '#c53030' : '#1a3a5c');
+
+  const dropletsG = document.getElementById('svg-droplets');
+  if (flooded) {
+    const count = Math.max(4, Math.min(14, Math.round(4 + Math.abs(margin) * 0.8 + months * 0.4)));
+    let drops = '';
+    const pts = [
+      [435, 32], [460, 24], [490, 20], [520, 20], [555, 20], [590, 20], [615, 28],
+      [625, 55], [630, 80], [440, 65], [450, 82], [460, 92]
+    ];
+    for (let i = 0; i < count; i++) {
+      const p = pts[i % pts.length];
+      const r = 2.5 + (i % 3) * 0.7;
+      drops += '<circle cx="' + p[0] + '" cy="' + (p[1] + (i % 2) * 4) + '" r="' + r + '" fill="#2b6cb0" opacity="0.85"/>';
+    }
+    dropletsG.innerHTML = drops;
+  } else {
+    dropletsG.innerHTML = '';
+  }
+
+  // Impeller styling
+  const blades = document.getElementById('svg-blades');
+  blades.setAttribute('stroke', compEff < 70 ? '#e53e3e' : '#2c5282');
+  const impStatus = document.getElementById('svg-imp-status');
+  impStatus.textContent = 'Impeller: ' + (erosionPct < 1 ? 'Intact (100%)' : 'Eroded (' + healthPct.toFixed(0) + '%)');
+  impStatus.setAttribute('fill', healthPct > 90 ? '#22543d' : (healthPct > 75 ? '#c05621' : '#c53030'));
+
+  // Key tiles
+  const tileMargin = document.getElementById('tile-jt-margin');
+  const tileMesh = document.getElementById('tile-jt-mesh');
+  const tileEff = document.getElementById('tile-jt-eff');
+  tileMargin.className = 'key-tile ' + (margin >= 3 ? 'good' : (margin >= 0 ? 'warn' : 'bad'));
+  tileMesh.className = 'key-tile ' + meshClass;
+  tileEff.className = 'key-tile ' + effClass;
+
+  document.getElementById('res-jt-margin').textContent = (margin >= 0 ? '+' : '') + margin.toFixed(1) + ' °C';
+  document.getElementById('res-jt-mesh').textContent = meshStatus;
+  document.getElementById('res-jt-eff').textContent = compEff.toFixed(1) + '%';
+
+  // Output details
+  document.getElementById('jt-out').innerHTML =
+    '<div class="line"><span class="label">Upstream pressure / temp</span><span class="value">60 bar, 45.0 °C (Dew Pt ' + upDewPt.toFixed(1) + ' °C)</span></div>' +
+    '<div class="line"><span class="label">J-T pressure drop ΔP</span><span class="value">-' + dp + ' bar → ' + pDown + ' bar</span></div>' +
+    '<div class="line"><span class="label">J-T cooling (μ_JT = 0.4 °C/bar)</span><span class="value">-' + jtCooling.toFixed(1) + ' °C</span></div>' +
+    '<div class="line"><span class="label">Post-valve temperature</span><span class="value"><strong>' + tDown.toFixed(1) + ' °C</strong></span></div>' +
+    '<div class="line"><span class="label">Downstream dew point at ' + pDown + ' bar</span><span class="value">' + downDewPt.toFixed(1) + ' °C</span></div>' +
+    '<div class="line"><span class="label">Superheat / dew-point margin</span><span class="value"><strong>' + (margin >= 0 ? '+' : '') + margin.toFixed(1) + ' °C</strong></span></div>' +
+    '<div class="line"><span class="label">Exposure duration</span><span class="value">' + months + ' month(s)</span></div>' +
+    '<div class="line"><span class="label">Impeller health / erosion</span><span class="value">' + healthPct.toFixed(1) + '% / -' + erosionPct.toFixed(1) + '%</span></div>' +
+    '<div class="line"><span class="label">Compressor efficiency</span><span class="value">84.0% → ' + compEff.toFixed(1) + '%</span></div>';
+
+  const v = document.getElementById('jt-verdict');
+  if (flooded) {
+    v.className = 'verdict bad';
+    v.textContent = '⚠️ TWO-PHASE CARRYOVER: Margin is ' + margin.toFixed(1) + ' °C (below dew point). Mesh pad flooded; liquid droplets entering compressor suction for ' + months + ' month(s), eroding impeller to ' + healthPct.toFixed(0) + '% and dropping efficiency to ' + compEff.toFixed(1) + '%.';
+  } else if (margin < 2) {
+    v.className = 'verdict warn';
+    v.textContent = '⚠️ MARGINAL SUPERHEAT: Only ' + margin.toFixed(1) + ' °C above dew point. A cold night (-6 °C) or heavier well (+4 °C dew pt) will trigger two-phase carryover.';
+  } else {
+    v.className = 'verdict ok';
+    v.textContent = 'OK: Superheat margin is ' + margin.toFixed(1) + ' °C above downstream dew point. Separator operating dry; impeller intact at ' + healthPct.toFixed(0) + '%.';
+  }
+
+  updateDashboard();
+}
 
 /* PINCH MODULE */
 const KUWAIT = {
@@ -1729,16 +2002,56 @@ function updateDashboard() {
   $('dash-basis-bias').textContent = fBias.toFixed(3);
   $('dash-basis-comp').textContent = fComp.toFixed(3);
 
+  // J-T summary on dashboard
+  const dpJt = jtState.dp;
+  const upDewJt = 38.0 + (jtState.heavywell ? 4.0 : 0.0);
+  const downDewJt = (38.0 - 0.32 * dpJt) + (jtState.heavywell ? 4.0 : 0.0);
+  const tDownJt = 45.0 + (jtState.heater ? 15.0 : 0.0) - (jtState.coldnight ? 6.0 : 0.0) - 0.4 * dpJt;
+  const marginJt = tDownJt - downDewJt;
+  const floodedJt = marginJt < 0;
+  const erosionJt = (floodedJt && jtState.months > 0)
+    ? Math.min(45.0, jtState.months * 3.2 * Math.min(1.5, 1.0 + Math.abs(marginJt) / 15.0))
+    : 0;
+  const healthJt = Math.max(55.0, 100.0 - erosionJt);
+  const effJt = Math.max(45.0, 84.0 - erosionJt);
+  $('dash-jt-margin').textContent = (marginJt >= 0 ? '+' : '') + marginJt.toFixed(1) + ' °C';
+  $('dash-jt-mesh').textContent = floodedJt ? 'Flooded' : (marginJt < 2 ? 'At Risk' : 'Normal');
+  $('dash-jt-eff').textContent = effJt.toFixed(1) + '%';
+  $('dash-jt-health').textContent = healthJt.toFixed(0) + '%';
+
   $('dash-detail').innerHTML =
     '<div class="line"><span class="label">Pinch — ΔTmin / Q_H,min / Q_C,min</span><span class="value">' + pinchState.dtmin.toFixed(1) + ' °C / ' + pta.qhmin.toFixed(2) + ' / ' + pta.qcmin.toFixed(2) + ' MW</span></div>' +
     '<div class="line"><span class="label">Pinch — current furnace → target savings</span><span class="value">' + pinchState.currentFurnace.toFixed(2) + ' → ' + pta.qhmin.toFixed(2) + ' MW (' + pinchSavings.toFixed(2) + ' MW saved)</span></div>' +
     '<div class="line"><span class="label">CHP — PES / η_total / P : Q</span><span class="value">' + (r.PES*100).toFixed(1) + '% / ' + (r.etaTotal*100).toFixed(1) + '% / ' + r.P.toFixed(0) + ' : ' + r.Q.toFixed(0) + ' kW</span></div>' +
     '<div class="line"><span class="label">CHP — annual savings</span><span class="value">$' + r.savings.toLocaleString('en', {maximumFractionDigits:0}) + '/y</span></div>' +
     '<div class="line"><span class="label">Basis — raw → corrected fuel energy</span><span class="value">' + Qraw.toFixed(2) + ' → ' + Q.toFixed(2) + ' MW (' + ((Q/Qraw-1)*100).toFixed(1) + '%)</span></div>' +
+    '<div class="line"><span class="label">J-T — margin / mesh / comp eff / health</span><span class="value">' + (marginJt >= 0 ? '+' : '') + marginJt.toFixed(1) + ' °C / ' + (floodedJt ? 'Flooded' : 'Normal') + ' / ' + effJt.toFixed(1) + '% / ' + healthJt.toFixed(0) + '%</span></div>' +
     '<div class="line"><span class="label">Cross-link — sync from Basis to Pinch</span><span class="value">' + (pinchState.syncBasis ? 'ON' : 'OFF') + '</span></div>';
 }
 
-/* WIRING */
+/* WIRING — J-T PANEL */
+document.getElementById('jt-dp').addEventListener('input', e => {
+  jtState.dp = parseFloat(e.target.value);
+  recalcJT();
+});
+document.getElementById('jt-months').addEventListener('input', e => {
+  jtState.months = parseInt(e.target.value, 10);
+  recalcJT();
+});
+document.getElementById('jt-coldnight').addEventListener('change', e => {
+  jtState.coldnight = e.target.checked;
+  recalcJT();
+});
+document.getElementById('jt-heavywell').addEventListener('change', e => {
+  jtState.heavywell = e.target.checked;
+  recalcJT();
+});
+document.getElementById('jt-heater').addEventListener('change', e => {
+  jtState.heater = e.target.checked;
+  recalcJT();
+});
+
+/* WIRING — PINCH */
 document.getElementById('dtmin').addEventListener('input', e => {
   pinchState.dtmin = parseFloat(e.target.value);
   document.getElementById('dtmin-disp').textContent = pinchState.dtmin;
@@ -1766,6 +2079,7 @@ document.getElementById('scenario-buttons').innerHTML = PINCH_SCENARIOS.map(s =>
 ).join('');
 document.querySelectorAll('#scenario-buttons .scenario-btn').forEach(b => b.addEventListener('click', () => loadPinchScenario(b.dataset.id)));
 
+/* WIRING — CHP */
 ['fuelIn','etaE','etaTh','etaGrid','etaBoiler','heatFrac'].forEach(id => {
   document.getElementById(id).addEventListener('input', e => {
     chpState[id] = parseFloat(e.target.value);
@@ -1792,13 +2106,12 @@ document.querySelectorAll('#scenario-buttons .scenario-btn').forEach(b => b.addE
   });
 });
 
-/* CHP scenario buttons */
 document.getElementById('scenario-buttons-chp').innerHTML = CHP_SCENARIOS.map(s =>
   '<button class="scenario-btn' + (s.id==='refinery_pinch'?' active':'') + '" data-id="' + s.id + '">' + s.name + '</button>'
 ).join('');
 document.querySelectorAll('#scenario-buttons-chp .scenario-btn').forEach(b => b.addEventListener('click', () => loadCHPScenario(b.dataset.id)));
 
-/* Basis inputs */
+/* WIRING — BASIS */
 ['f_flow','f_mw','f_lhv_val','f_lhv','f_hhv','f_ref15','f_ref0','f_ref20','f_mref15','f_mref0','f_mref20'].forEach(id => {
   const el = document.getElementById(id); if (el) el.addEventListener('input', calcFuel);
 });
@@ -1826,11 +2139,11 @@ syncCHPLabels();
 recalcCHP();
 loadCHPScenario('refinery_pinch');
 recalcBasis();
-updateDashboard();
-gotoSection('dashboard'); /* Requested top-level order starts with Dashboard */
+recalcJT();
+gotoSection('dashboard');
 </script>
 </body>
 </html>
 """
 
-components.html(HTML, height=2400, scrolling=True)
+components.html(HTML, height=2500, scrolling=True)
