@@ -316,8 +316,62 @@ HTML = r"""<!DOCTYPE html>
   .crosslink-banner .arrow { font-size: 22px; color: #38a169; font-weight: 700; }
   .crosslink-banner .text { flex: 1; font-size: 12.5px; color: #2c5282; }
 
-  @keyframes spinImpeller { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-  .spin { animation: spinImpeller 1.4s linear infinite; transform-origin: 0px 0px; }
+  /* CONTINUOUS ANIMATIONS */
+  @keyframes flowDashMove {
+    from { stroke-dashoffset: 28; }
+    to { stroke-dashoffset: 0; }
+  }
+  .flow-dash {
+    stroke-dasharray: 7 7;
+    animation: flowDashMove 0.75s linear infinite;
+  }
+
+  @keyframes spinImpellerCSS {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .impeller-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spinImpellerCSS 0.85s linear infinite;
+  }
+
+  @keyframes vibration {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(1px, -0.8px); }
+    40% { transform: translate(-1px, 0.8px); }
+    60% { transform: translate(0.8px, 0.5px); }
+    80% { transform: translate(-0.8px, -0.5px); }
+  }
+  .comp-vibrate {
+    animation: vibration 0.12s linear infinite;
+  }
+
+  @keyframes liquidSlosh {
+    0%, 100% { transform: translateX(0px); }
+    50% { transform: translateX(3px); }
+  }
+  .liq-slosh {
+    animation: liquidSlosh 2.0s ease-in-out infinite;
+  }
+
+  @keyframes coldPulse {
+    0%, 100% { stroke-opacity: 1; fill-opacity: 0.25; }
+    50% { stroke-opacity: 0.35; fill-opacity: 0.08; }
+  }
+  .cold-pulse {
+    animation: coldPulse 1.4s ease-in-out infinite;
+  }
+
+  @keyframes sparkFade {
+    0% { opacity: 0.95; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.2); }
+  }
+  .erosion-spark {
+    animation: sparkFade 0.55s ease-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
 
   footer {
     text-align: center; padding: 18px 16px; font-size: 11px;
@@ -405,49 +459,94 @@ HTML = r"""<!DOCTYPE html>
 
   <div class="card">
     <h2>Live Process Flow &amp; Impeller Health Schematic</h2>
-    <svg id="jt-svg" viewBox="0 0 820 260" style="width:100%; max-width:820px; display:block; margin:0 auto; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+    <svg id="jt-svg" viewBox="0 0 860 280" style="width:100%; max-width:860px; display:block; margin:0 auto; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;">
+      <defs>
+        <linearGradient id="pipeHotGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#cbd5e0"/>
+          <stop offset="100%" stop-color="#a0aec0"/>
+        </linearGradient>
+        <linearGradient id="pipeColdGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#90cdf4"/>
+          <stop offset="100%" stop-color="#63b3ed"/>
+        </linearGradient>
+        <linearGradient id="vesselGrad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#edf2f7"/>
+          <stop offset="50%" stop-color="#ffffff"/>
+          <stop offset="100%" stop-color="#e2e8f0"/>
+        </linearGradient>
+      </defs>
+
       <!-- Upstream Pipe -->
-      <rect x="20" y="105" width="150" height="30" fill="#cbd5e0" rx="4"/>
-      <text x="95" y="95" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Inlet: 60 bar, 45°C</text>
-      <text x="95" y="152" font-size="10" fill="#4a5568" text-anchor="middle" id="svg-up-dp">Dew Pt: 38.0°C</text>
+      <rect x="20" y="110" width="150" height="32" fill="url(#pipeHotGrad)" rx="4" stroke="#718096" stroke-width="1.2"/>
+      <line x1="22" y1="126" x2="168" y2="126" stroke="#e53e3e" stroke-width="3" class="flow-dash"/>
+      <text x="95" y="98" font-size="11.5" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Inlet: 60 bar, 45°C</text>
+      <text x="95" y="158" font-size="10.5" fill="#4a5568" text-anchor="middle" id="svg-up-dp">Dew Pt: 38.0°C</text>
 
       <!-- J-T Regulator Valve -->
-      <polygon points="170,95 210,120 170,145" fill="#2c5282"/>
-      <polygon points="250,95 210,120 250,145" fill="#2c5282"/>
-      <line x1="210" y1="120" x2="210" y2="75" stroke="#1a3a5c" stroke-width="3"/>
-      <circle cx="210" cy="68" r="14" fill="#fff" stroke="#1a3a5c" stroke-width="2.5"/>
-      <text x="210" y="72" font-size="10" font-weight="bold" fill="#1a3a5c" text-anchor="middle">PCV</text>
-      <text x="210" y="165" font-size="11" font-weight="bold" fill="#c05621" text-anchor="middle" id="svg-dp-drop">-25 bar (J-T)</text>
+      <polygon points="170,98 215,126 170,154" fill="#2c5282" stroke="#1a3a5c" stroke-width="1.2"/>
+      <polygon points="260,98 215,126 260,154" fill="#2c5282" stroke="#1a3a5c" stroke-width="1.2"/>
+      <line x1="215" y1="126" x2="215" y2="74" stroke="#1a3a5c" stroke-width="3.2"/>
+      <circle cx="215" cy="64" r="15" fill="#fff" stroke="#1a3a5c" stroke-width="2.5"/>
+      <text x="215" y="68" font-size="10" font-weight="bold" fill="#1a3a5c" text-anchor="middle">PCV</text>
+      <text x="215" y="172" font-size="11.5" font-weight="bold" fill="#c05621" text-anchor="middle" id="svg-dp-drop">-25 bar (J-T)</text>
 
-      <!-- Post-Valve Pipe -->
-      <rect x="250" y="105" width="130" height="30" fill="#bee3f8" id="svg-cold-pipe" rx="4"/>
-      <text x="315" y="95" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle" id="svg-sep-in">35 bar, 35.0°C</text>
-      <text x="315" y="152" font-size="10" fill="#4a5568" text-anchor="middle" id="svg-down-dp">Dew Pt: 30.0°C</text>
+      <!-- Post-Valve Cold Pipe -->
+      <rect x="260" y="110" width="125" height="32" fill="url(#pipeColdGrad)" id="svg-cold-pipe" rx="4" stroke="#3182ce" stroke-width="1.2"/>
+      <!-- Cold pulse overlay -->
+      <rect x="260" y="110" width="125" height="32" fill="#63b3ed" id="svg-cold-pulse" rx="4" class="cold-pulse" opacity="0.25"/>
+      <line x1="262" y1="126" x2="383" y2="126" stroke="#2b6cb0" stroke-width="3.5" class="flow-dash"/>
+      <text x="322" y="98" font-size="11.5" font-weight="bold" fill="#1a3a5c" text-anchor="middle" id="svg-sep-in">35 bar, 35.0°C</text>
+      <text x="322" y="158" font-size="10.5" fill="#4a5568" text-anchor="middle" id="svg-down-dp">Dew Pt: 30.0°C</text>
 
       <!-- Inlet Separator Vessel -->
-      <rect x="380" y="40" width="110" height="175" rx="35" fill="#edf2f7" stroke="#2c5282" stroke-width="3"/>
+      <rect x="385" y="42" width="115" height="188" rx="36" fill="url(#vesselGrad)" stroke="#2c5282" stroke-width="3"/>
       <!-- Demister Mesh Pad -->
-      <rect x="385" y="72" width="100" height="16" fill="#a0aec0" stroke="#4a5568" stroke-dasharray="3,2" id="svg-mesh"/>
-      <text x="435" y="65" font-size="10" font-weight="bold" fill="#2d3748" text-anchor="middle">Mesh Pad</text>
-      <!-- Liquid Level -->
-      <path d="M 383 185 Q 435 180 487 185 L 487 195 A 32 32 0 0 1 383 195 Z" fill="#3182ce" id="svg-liq-pool"/>
-      <text x="435" y="232" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Inlet Separator</text>
-      <text x="435" y="140" font-size="10" font-weight="bold" fill="#22543d" text-anchor="middle" id="svg-tc">TC: 30.0°C (OK)</text>
+      <rect x="390" y="80" width="105" height="18" fill="#a0aec0" stroke="#4a5568" stroke-width="1.2" stroke-dasharray="4,2" id="svg-mesh"/>
+      <text x="442" y="72" font-size="10" font-weight="bold" fill="#2d3748" text-anchor="middle">Mesh Pad</text>
+      <!-- Liquid Level with slosh -->
+      <g class="liq-slosh">
+        <path d="M 388 192 Q 442 186 497 192 L 497 204 A 34 34 0 0 1 388 204 Z" fill="#3182ce" id="svg-liq-pool"/>
+      </g>
+      <!-- Falling drops from flooded mesh pad -->
+      <g id="svg-falling-drops"></g>
+      <text x="442" y="250" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Inlet Separator</text>
+      <text x="442" y="150" font-size="10.5" font-weight="bold" fill="#22543d" text-anchor="middle" id="svg-tc">TC: 30.0°C (OK)</text>
 
       <!-- Overhead Suction Line to Compressor -->
-      <path d="M 435 40 L 435 20 L 630 20 L 630 95" fill="none" stroke="#cbd5e0" stroke-width="18" stroke-linejoin="round" id="svg-suct-pipe"/>
-      <text x="535" y="14" font-size="10.5" font-weight="bold" fill="#1a3a5c" text-anchor="middle" id="svg-carryover-lbl">Dry Gas to Suction</text>
+      <path d="M 442 42 L 442 20 L 650 20 L 650 96" fill="none" stroke="#cbd5e0" stroke-width="20" stroke-linejoin="round" id="svg-suct-pipe"/>
+      <!-- Suction inner flow line -->
+      <path d="M 442 82 L 442 20 L 650 20 L 650 96" fill="none" stroke="#4a5568" stroke-width="3.5" class="flow-dash" id="svg-suct-flow"/>
+      <text x="546" y="13" font-size="10.5" font-weight="bold" fill="#1a3a5c" text-anchor="middle" id="svg-carryover-lbl">Dry Gas to Suction</text>
 
-      <!-- Compressor & Impeller -->
-      <polygon points="585,95 675,75 675,165 585,145" fill="#e2e8f0" stroke="#1a3a5c" stroke-width="3"/>
-      <g id="svg-impeller" transform="translate(630,120)">
-        <circle cx="0" cy="0" r="24" fill="#fff" stroke="#2c5282" stroke-width="2"/>
-        <path d="M-18,0 L18,0 M0,-18 L0,18 M-13,-13 L13,13 M-13,13 L13,-13" stroke="#2c5282" stroke-width="3" id="svg-blades"/>
+      <!-- Compressor Housing -->
+      <g id="comp-housing">
+        <polygon points="602,96 695,72 695,168 602,144" fill="#e2e8f0" stroke="#1a3a5c" stroke-width="3"/>
+        <circle cx="648" cy="120" r="34" fill="#edf2f7" stroke="#2c5282" stroke-width="2.2"/>
+        <!-- Impeller Rotor: 8 curved blades + 1 orange marker blade -->
+        <g id="svg-impeller" transform="translate(648,120)">
+          <g id="impeller-rotor">
+            <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="0.85s" repeatCount="indefinite"/>
+            <!-- 7 blue/silver curved blades -->
+            <path d="M 0 -23 Q 10 -12 5 2 L -1 2 Q -2 -9 -9 -17 Z" fill="#2c5282" stroke="#1a3a5c" stroke-width="0.8"/>
+            <path d="M 0 -23 Q 10 -12 5 2 L -1 2 Q -2 -9 -9 -17 Z" fill="#2c5282" stroke="#1a3a5c" stroke-width="0.8" transform="rotate(45)"/>
+            <path d="M 0 -23 Q 10 -12 5 2 L -1 2 Q -2 -9 -9 -17 Z" fill="#2c5282" stroke="#1a3a5c" stroke-width="0.8" transform="rotate(90)"/>
+            <path d="M 0 -23 Q 10 -12 5 2 L -1 2 Q -2 -9 -9 -17 Z" fill="#2c5282" stroke="#1a3a5c" stroke-width="0.8" transform="rotate(135)"/>
+            <path d="M 0 -23 Q 10 -12 5 2 L -1 2 Q -2 -9 -9 -17 Z" fill="#2c5282" stroke="#1a3a5c" stroke-width="0.8" transform="rotate(180)"/>
+            <path d="M 0 -23 Q 10 -12 5 2 L -1 2 Q -2 -9 -9 -17 Z" fill="#2c5282" stroke="#1a3a5c" stroke-width="0.8" transform="rotate(225)"/>
+            <path d="M 0 -23 Q 10 -12 5 2 L -1 2 Q -2 -9 -9 -17 Z" fill="#2c5282" stroke="#1a3a5c" stroke-width="0.8" transform="rotate(270)"/>
+            <!-- 1 highlighted orange reference blade so rotation is unmistakable -->
+            <path d="M 0 -23 Q 10 -12 5 2 L -1 2 Q -2 -9 -9 -17 Z" fill="#f6ad55" stroke="#c05621" stroke-width="1.2" transform="rotate(315)"/>
+            <circle cx="0" cy="0" r="5.5" fill="#1a3a5c" stroke="#fff" stroke-width="1.5"/>
+          </g>
+        </g>
+        <!-- Erosion spark group -->
+        <g id="svg-sparks"></g>
       </g>
-      <text x="630" y="185" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Centrifugal Compressor</text>
-      <text x="630" y="200" font-size="10.5" font-weight="bold" fill="#22543d" text-anchor="middle" id="svg-imp-status">Impeller: Intact (100%)</text>
 
-      <!-- Dynamic Liquid Droplets Group -->
+      <text x="648" y="190" font-size="11" font-weight="bold" fill="#1a3a5c" text-anchor="middle">Centrifugal Compressor</text>
+      <text x="648" y="206" font-size="10.5" font-weight="bold" fill="#22543d" text-anchor="middle" id="svg-imp-status">Impeller: Intact (100%)</text>
+
+      <!-- Dynamic Liquid Droplets along suction path (continuous animateMotion) -->
       <g id="svg-droplets"></g>
     </svg>
   </div>
@@ -1109,6 +1208,36 @@ const jtState = {
   heater: false
 };
 
+/* Build continuous animateMotion droplets inside #svg-droplets and falling drops inside #svg-falling-drops */
+(function initJTParticles() {
+  const dropletsGroup = document.getElementById('svg-droplets');
+  const suctionPath = 'M 442 82 L 442 20 L 650 20 L 650 114';
+  let dropsHTML = '';
+  for (let i = 0; i < 12; i++) {
+    const delay = (i * 0.19).toFixed(2);
+    const r = (2.2 + (i % 3) * 0.8).toFixed(1);
+    const fill = i % 3 === 0 ? '#1a365d' : '#2b6cb0';
+    dropsHTML +=
+      '<circle r="' + r + '" fill="' + fill + '" opacity="0.88">' +
+        '<animateMotion path="' + suctionPath + '" dur="1.95s" begin="' + delay + 's" repeatCount="indefinite"/>' +
+      '</circle>';
+  }
+  dropletsGroup.innerHTML = dropsHTML;
+
+  const fallingGroup = document.getElementById('svg-falling-drops');
+  let fallHTML = '';
+  const xs = [402, 418, 435, 452, 468, 482];
+  xs.forEach((x, idx) => {
+    const delay = (idx * 0.25).toFixed(2);
+    fallHTML +=
+      '<circle cx="' + x + '" cy="98" r="2.6" fill="#2b6cb0" opacity="0.8">' +
+        '<animate attributeName="cy" values="98;182" dur="0.9s" begin="' + delay + 's" repeatCount="indefinite"/>' +
+        '<animate attributeName="opacity" values="0.9;0.1" dur="0.9s" begin="' + delay + 's" repeatCount="indefinite"/>' +
+      '</circle>';
+  });
+  fallingGroup.innerHTML = fallHTML;
+})();
+
 function recalcJT() {
   const dp = jtState.dp;
   const months = jtState.months;
@@ -1120,7 +1249,6 @@ function recalcJT() {
   const tDown = tInEffective - jtCooling;
   const margin = tDown - downDewPt;
 
-  // Mesh pad & carryover diagnosis
   let meshStatus = "Normal";
   let meshClass = "good";
   let flooded = false;
@@ -1133,7 +1261,6 @@ function recalcJT() {
     meshClass = "warn";
   }
 
-  // Impeller erosion over exposure months
   let erosionPct = 0;
   if (flooded && months > 0) {
     const severity = Math.min(1.5, 1.0 + Math.abs(margin) / 15.0);
@@ -1143,11 +1270,9 @@ function recalcJT() {
   const compEff = Math.max(45.0, 84.0 - erosionPct);
   const effClass = compEff >= 80 ? "good" : (compEff >= 65 ? "warn" : "bad");
 
-  // Update slider displays
   document.getElementById('jt-dp-disp').textContent = dp + ' bar';
-  document.getElementById('jt-months-disp').textContent = months + (months === 1 ? ' mo' : ' mo');
+  document.getElementById('jt-months-disp').textContent = months + ' mo';
 
-  // Update SVG texts
   document.getElementById('svg-up-dp').textContent = 'Dew Pt: ' + upDewPt.toFixed(1) + '°C';
   document.getElementById('svg-dp-drop').textContent = '-' + dp + ' bar (J-T)';
   document.getElementById('svg-sep-in').textContent = pDown + ' bar, ' + tDown.toFixed(1) + '°C';
@@ -1155,48 +1280,68 @@ function recalcJT() {
   document.getElementById('svg-tc').textContent = 'TC: ' + tDown.toFixed(1) + '°C (' + (flooded ? 'LOW / TWO-PHASE' : 'OK') + ')';
   document.getElementById('svg-tc').setAttribute('fill', flooded ? '#c53030' : '#22543d');
 
-  // Pipe & mesh styling
+  // Pipe & cold pulse styling
   const coldPipe = document.getElementById('svg-cold-pipe');
-  coldPipe.setAttribute('fill', flooded ? '#fed7d7' : '#bee3f8');
+  coldPipe.setAttribute('fill', flooded ? '#feb2b2' : 'url(#pipeColdGrad)');
+  const coldPulse = document.getElementById('svg-cold-pulse');
+  coldPulse.setAttribute('fill', flooded ? '#fc8181' : '#63b3ed');
+  coldPulse.setAttribute('opacity', flooded ? '0.45' : '0.18');
+
   const suctPipe = document.getElementById('svg-suct-pipe');
   suctPipe.setAttribute('stroke', flooded ? '#feb2b2' : '#cbd5e0');
+  const suctFlow = document.getElementById('svg-suct-flow');
+  suctFlow.setAttribute('stroke', flooded ? '#c53030' : '#4a5568');
 
+  // Mesh pad
   const mesh = document.getElementById('svg-mesh');
   mesh.setAttribute('fill', flooded ? '#e53e3e' : '#a0aec0');
   mesh.setAttribute('stroke', flooded ? '#742a2a' : '#4a5568');
 
-  // Liquid pool level rises when flooded
+  // Liquid pool level
   const liqPool = document.getElementById('svg-liq-pool');
   liqPool.setAttribute('d', flooded
-    ? 'M 383 155 Q 435 150 487 155 L 487 195 A 32 32 0 0 1 383 195 Z'
-    : 'M 383 185 Q 435 180 487 185 L 487 195 A 32 32 0 0 1 383 195 Z');
+    ? 'M 388 158 Q 442 152 497 158 L 497 204 A 34 34 0 0 1 388 204 Z'
+    : 'M 388 192 Q 442 186 497 192 L 497 204 A 34 34 0 0 1 388 204 Z');
 
-  // Overhead label & droplets
+  // Overhead label & droplets visibility
   const carryLbl = document.getElementById('svg-carryover-lbl');
   carryLbl.textContent = flooded ? '⚠️ WET GAS / LIQUID CARRYOVER' : 'Dry Gas to Suction';
   carryLbl.setAttribute('fill', flooded ? '#c53030' : '#1a3a5c');
 
-  const dropletsG = document.getElementById('svg-droplets');
-  if (flooded) {
-    const count = Math.max(4, Math.min(14, Math.round(4 + Math.abs(margin) * 0.8 + months * 0.4)));
-    let drops = '';
-    const pts = [
-      [435, 32], [460, 24], [490, 20], [520, 20], [555, 20], [590, 20], [615, 28],
-      [625, 55], [630, 80], [440, 65], [450, 82], [460, 92]
-    ];
-    for (let i = 0; i < count; i++) {
-      const p = pts[i % pts.length];
-      const r = 2.5 + (i % 3) * 0.7;
-      drops += '<circle cx="' + p[0] + '" cy="' + (p[1] + (i % 2) * 4) + '" r="' + r + '" fill="#2b6cb0" opacity="0.85"/>';
+  const dropletsGroup = document.getElementById('svg-droplets');
+  dropletsGroup.style.opacity = flooded ? '1' : '0.12';
+  dropletsGroup.style.transition = 'opacity 0.3s';
+
+  const fallingGroup = document.getElementById('svg-falling-drops');
+  fallingGroup.style.opacity = flooded ? '1' : '0';
+  fallingGroup.style.transition = 'opacity 0.3s';
+
+  // Impeller color & vibration / sparks
+  const rotor = document.getElementById('impeller-rotor');
+  const paths = rotor.querySelectorAll('path');
+  paths.forEach(p => {
+    if (p.getAttribute('fill') !== '#f6ad55') {
+      p.setAttribute('fill', compEff < 70 ? '#c53030' : '#2c5282');
     }
-    dropletsG.innerHTML = drops;
+  });
+
+  const housing = document.getElementById('comp-housing');
+  if (erosionPct > 4) housing.classList.add('comp-vibrate');
+  else housing.classList.remove('comp-vibrate');
+
+  const sparksGroup = document.getElementById('svg-sparks');
+  if (erosionPct > 4) {
+    let sp = '';
+    const sparkPts = [[625,102],[662,98],[672,128],[640,142],[618,132],[654,110]];
+    sparkPts.forEach((pt, idx) => {
+      sp += '<polygon class="erosion-spark" points="' + pt[0] + ',' + pt[1] + ' ' +
+            (pt[0]+6) + ',' + (pt[1]-3) + ' ' + (pt[0]+5) + ',' + (pt[1]+4) + '" fill="#f6ad55" style="animation-delay:' + (idx*0.09).toFixed(2) + 's"/>';
+    });
+    sparksGroup.innerHTML = sp;
   } else {
-    dropletsG.innerHTML = '';
+    sparksGroup.innerHTML = '';
   }
 
-  // Impeller styling
-  const blades = document.getElementById('svg-blades');
-  blades.setAttribute('stroke', compEff < 70 ? '#e53e3e' : '#2c5282');
   const impStatus = document.getElementById('svg-imp-status');
   impStatus.textContent = 'Impeller: ' + (erosionPct < 1 ? 'Intact (100%)' : 'Eroded (' + healthPct.toFixed(0) + '%)');
   impStatus.setAttribute('fill', healthPct > 90 ? '#22543d' : (healthPct > 75 ? '#c05621' : '#c53030'));
@@ -1213,7 +1358,6 @@ function recalcJT() {
   document.getElementById('res-jt-mesh').textContent = meshStatus;
   document.getElementById('res-jt-eff').textContent = compEff.toFixed(1) + '%';
 
-  // Output details
   document.getElementById('jt-out').innerHTML =
     '<div class="line"><span class="label">Upstream pressure / temp</span><span class="value">60 bar, 45.0 °C (Dew Pt ' + upDewPt.toFixed(1) + ' °C)</span></div>' +
     '<div class="line"><span class="label">J-T pressure drop ΔP</span><span class="value">-' + dp + ' bar → ' + pDown + ' bar</span></div>' +
@@ -2004,7 +2148,6 @@ function updateDashboard() {
 
   // J-T summary on dashboard
   const dpJt = jtState.dp;
-  const upDewJt = 38.0 + (jtState.heavywell ? 4.0 : 0.0);
   const downDewJt = (38.0 - 0.32 * dpJt) + (jtState.heavywell ? 4.0 : 0.0);
   const tDownJt = 45.0 + (jtState.heater ? 15.0 : 0.0) - (jtState.coldnight ? 6.0 : 0.0) - 0.4 * dpJt;
   const marginJt = tDownJt - downDewJt;
